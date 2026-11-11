@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { WPPostRaw, FALLBACK_POSTS } from './blogData';
+import { WORDPRESS_API_URL, normalizeWordPressMedia } from './wordpress';
 
 let cachedPosts: WPPostRaw[] | null = null;
 let lastFetchTime = 0;
@@ -18,7 +19,7 @@ export async function fetchWordPressPosts(): Promise<WPPostRaw[]> {
 
   // 2. Fetch from API
   try {
-    const res = await fetch("https://evit-org.com/wp-json/wp/v2/posts?per_page=100&_embed=1", {
+    const res = await fetch(`${WORDPRESS_API_URL}/posts?per_page=100&_embed=1`, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         'Accept': 'application/json'
@@ -30,7 +31,7 @@ export async function fetchWordPressPosts(): Promise<WPPostRaw[]> {
     }
     const data = await res.json();
     if (Array.isArray(data) && data.length > 0) {
-      cachedPosts = data;
+      cachedPosts = normalizeWordPressMedia<WPPostRaw[]>(data);
       lastFetchTime = now;
 
       // Write to filesystem cache for future fallback if API fails
@@ -40,7 +41,7 @@ export async function fetchWordPressPosts(): Promise<WPPostRaw[]> {
         console.warn("Failed to write WordPress filesystem cache:", err);
       }
 
-      return data;
+      return cachedPosts;
     }
     
     // Fallback to filesystem cache if API returns empty
@@ -68,7 +69,7 @@ function getFilesystemCacheFallback(cacheFilePath: string): WPPostRaw[] | null {
       const fileContent = fs.readFileSync(cacheFilePath, 'utf-8');
       const parsed = JSON.parse(fileContent);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        return normalizeWordPressMedia<WPPostRaw[]>(parsed);
       }
     }
   } catch (err) {
@@ -79,7 +80,7 @@ function getFilesystemCacheFallback(cacheFilePath: string): WPPostRaw[] | null {
 
 export async function fetchWordPressPostBySlug(slug: string): Promise<WPPostRaw | null> {
   try {
-    const res = await fetch(`https://evit-org.com/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed=1`, {
+    const res = await fetch(`${WORDPRESS_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed=1`, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         'Accept': 'application/json'
@@ -91,7 +92,7 @@ export async function fetchWordPressPostBySlug(slug: string): Promise<WPPostRaw 
     }
     const data = await res.json();
     if (Array.isArray(data) && data.length > 0) {
-      return data[0];
+      return normalizeWordPressMedia<WPPostRaw>(data[0]);
     }
     return null;
   } catch (error) {

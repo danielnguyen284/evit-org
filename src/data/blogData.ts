@@ -1,3 +1,5 @@
+import { WORDPRESS_SITE_URL } from './wordpress';
+
 export interface WPAuthor {
   id: number;
   name: string;
@@ -55,8 +57,8 @@ export interface BlogTag {
 }
 
 const CURRENT_SITE_URL = "https://www.evitconsulting.com";
-const LEGACY_SITE_URL_PATTERN = /^https?:\/\/(?:www\.)?evit-org\.com/i;
-const LEGACY_SITE_ORIGIN_PATTERN = /https?:\/\/(?:www\.)?evit-org\.com/gi;
+const LEGACY_SITE_URL_PATTERN = /^https?:\/\/(?:(?:www\.)?evit-org\.com|cms\.evitconsulting\.com)(?=[:/?#]|$)/i;
+const LEGACY_SITE_ORIGIN_PATTERN = /https?:\/\/(?:(?:www\.)?evit-org\.com|cms\.evitconsulting\.com)(?=[:/?#]|$)/gi;
 
 export const BLOG_POSTS_PER_PAGE = 6;
 
@@ -391,8 +393,8 @@ export function normalizeLegacyPostLink(url: string): string {
       return `/blog${suffix}`;
     }
 
-    if (normalizedPath.startsWith('/wp-content') || normalizedPath.startsWith('/wp-json')) {
-      return `${CURRENT_SITE_URL}${parsed.pathname}${suffix}`;
+    if (/^\/(wp-content|wp-includes|wp-json)(\/|$)/.test(normalizedPath)) {
+      return `${WORDPRESS_SITE_URL}${parsed.pathname}${suffix}`;
     }
 
     return `/blog${normalizedPath}${suffix}`;
@@ -405,7 +407,7 @@ export function normalizeLegacyPostLinks(html: string): string {
   if (!html) return '';
 
   return html.replace(
-    /\bhref=(["'])(https?:\/\/(?:www\.)?evit-org\.com[^"']*)\1/gi,
+    /\bhref=(["'])(https?:\/\/(?:(?:www\.)?evit-org\.com|cms\.evitconsulting\.com)(?=[:/?#"']|$)[^"']*)\1/gi,
     (_match, quote: string, url: string) => `href=${quote}${normalizeLegacyPostLink(url)}${quote}`
   );
 }

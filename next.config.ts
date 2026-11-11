@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'cms.evitconsulting.com',
+        pathname: '/wp-content/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'evit-org.com',
       },
       {
