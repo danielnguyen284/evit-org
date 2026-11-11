@@ -386,6 +386,11 @@ body > *:not(header) {
   }
 }
 
+/* WordPress captions can carry a fixed inline width larger than the article. */
+.blog-content-html .wp-caption {
+  max-width: 100%;
+}
+
 .blog-content-html img {
   display: block;
   margin: 32px auto;
