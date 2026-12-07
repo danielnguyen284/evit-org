@@ -3,6 +3,29 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// HubSpot only tells the parent page that a meeting was booked when the
+// scheduler is loaded in embed mode.
+const HUBSPOT_MEETING_URL = 'https://meetings-na2.hubspot.com/lan-nguyen?embed=true';
+const HUBSPOT_MEETINGS_ORIGIN = /^https:\/\/meetings(-[a-z0-9]+)?\.hubspot\.com$/;
+
+// GA4 event names. They are what the marketing team marks as key events in
+// Google Analytics, so rename them only together with the GA settings.
+const EVENT_BOOKING_OPENED = 'bookingPopupOpen';
+const EVENT_CONSULTATION_BOOKED = 'consultationBooked';
+
+function trackEvent(name: string) {
+  const { gtag } = window as Window & { gtag?: (...args: unknown[]) => void };
+  gtag?.('event', name);
+}
+
+function isMeetingBookedMessage(event: MessageEvent): boolean {
+  if (!HUBSPOT_MEETINGS_ORIGIN.test(event.origin)) return false;
+  if (!event.data || typeof event.data !== 'object') return false;
+  const data = event.data as Record<string, unknown>;
+  // HubSpot once shipped this flag misspelled with three e's, accept both.
+  return Boolean(data.meetingBookSucceeded || data.meeetingBookSucceeded);
+}
+
 interface BookingContextType {
   isOpen: boolean;
   bookingSession: number;
@@ -17,12 +40,9 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [bookingSession, setBookingSession] = useState(0);
 
   const openBooking = () => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'generate_lead', {
-        event_category: 'booking',
-        event_label: 'open_booking_modal'
-      });
-    }
+    // Opening the scheduler is interest, not a lead: the lead is counted
+    // only when HubSpot confirms the booking (see the listener below).
+    trackEvent(EVENT_BOOKING_OPENED);
     setBookingSession((session) => session + 1);
     setIsOpen(true);
     document.body.style.overflow = 'hidden';
@@ -39,6 +59,18 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       document.body.style.overflow = 'unset';
     };
   }, []);
+
+  // Count a booking once per opened scheduler, even if HubSpot repeats the message.
+  useEffect(() => {
+    let tracked = false;
+    const handleMessage = (event: MessageEvent) => {
+      if (tracked || !isMeetingBookedMessage(event)) return;
+      tracked = true;
+      trackEvent(EVENT_CONSULTATION_BOOKED);
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [bookingSession]);
 
   return (
     <BookingContext.Provider value={{ isOpen, bookingSession, openBooking, closeBooking }}>
@@ -110,7 +142,7 @@ function BookingModal() {
               {/* HubSpot Iframe */}
               <iframe
                 key={bookingSession}
-                src="https://meetings-na2.hubspot.com/lan-nguyen"
+                src={HUBSPOT_MEETING_URL}
                 className="block h-full w-full border-0"
                 scrolling="no"
                 onLoad={() => setLoadedSession(bookingSession)}
