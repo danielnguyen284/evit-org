@@ -142,7 +142,7 @@ export default function Header() {
           >
             <Image
               src="/assets/logo.png"
-              alt="EVIT Logo"
+              alt="EVIT Consulting Logo"
               width={130}
               height={52}
               style={{ height: '100%', width: 'auto' }}

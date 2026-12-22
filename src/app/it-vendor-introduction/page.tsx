@@ -3,11 +3,11 @@ import type { Metadata } from 'next';
 import ResourcesClient from './ResourcesClient';
 import { fetchWordPressPosts } from "@/data/blogFetch";
 import { WPPostRaw } from "@/data/blogData";
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, SITE_NAME } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: "IT Vendor Resources & Onboarding | EVIT Organization",
-  description: "Register as an IT vendor with EVIT Organization. Access guidelines, partnership resources, and latest insights for B2B IT providers scaling global operations.",
+  title: `IT Vendor Resources & Onboarding | ${SITE_NAME}`,
+  description: `Register as an IT vendor with ${SITE_NAME}. Access guidelines, partnership resources, and latest insights for B2B IT providers scaling global operations.`,
   path: "/it-vendor-introduction",
 });
 

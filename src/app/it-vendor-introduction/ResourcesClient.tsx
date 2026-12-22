@@ -117,7 +117,7 @@ export default function ResourcesClient({ initialPosts }: ResourcesClientProps) 
           </div>
         </section>
 
-        {/* Corporate Service - EVIT Organization Section */}
+        {/* Corporate Service - EVIT Consulting Section */}
         <section id="vendor-introduction" className="relative py-24 sm:py-32 overflow-hidden">
           {/* Subtle background wave element */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[url('/assets/background-wave-original.png')] bg-[length:100%_auto] bg-top bg-no-repeat opacity-30 mix-blend-screen brightness-0 invert-[0.38] sepia saturate-[2.8] hue-rotate-[190deg]" />
@@ -128,7 +128,7 @@ export default function ResourcesClient({ initialPosts }: ResourcesClientProps) 
                 Corporate Service
               </span>
               <h2 className="font-sans text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-white mb-6">
-                EVIT Organization
+                EVIT Consulting
               </h2>
               <p className="font-sans text-sm sm:text-[15px] text-white/80 leading-relaxed font-semibold">
                 At EVIT, we&apos;re more than just a link. Our mission is to provide value by connecting you to a wide network,

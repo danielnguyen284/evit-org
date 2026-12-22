@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   
   if (!caseStudy) {
     return {
-      title: 'Case Study Not Found | EVIT Organization'
+      title: `Case Study Not Found | ${SITE_NAME}`
     };
   }
 
   return createPageMetadata({
-    title: `${caseStudy.client.name} Case Study | EVIT Organization`,
+    title: `${caseStudy.client.name} Case Study | ${SITE_NAME}`,
     description: caseStudy.subheading,
     path: `/case-studies/${caseStudy.slug}`,
     image: caseStudy.client.logo,

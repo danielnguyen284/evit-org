@@ -43,7 +43,7 @@ export default function Footer() {
         <div className={styles.brandColumn}>
           <Image
             src="/assets/logo.png"
-            alt="EVIT"
+            alt="EVIT Consulting"
             width={72}
             height={72}
             className={styles.logo}
@@ -117,7 +117,7 @@ export default function Footer() {
         </div>
       </div>
       <div className={styles.copyright}>
-        <span>&copy; 2026 EVIT. All rights reserved.</span>
+        <span>&copy; 2026 EVIT Consulting. All rights reserved.</span>
       </div>
     </footer>
   );

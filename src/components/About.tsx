@@ -25,12 +25,12 @@ export default function About() {
         </span>
 
         <h2 className="font-sans text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-wide mb-6">
-          EVIT Organization
+          EVIT Consulting
         </h2>
 
         <div className="max-w-[860px] mx-auto mb-14">
           <ScrollWordReveal
-            text="At EVIT Organization, we transform global expansion from a daunting task into a step-by-step journey. With a proven framework, we specialize in creating sustainable, scalable growth strategies that provide:"
+            text="At EVIT Consulting, we transform global expansion from a daunting task into a step-by-step journey. With a proven framework, we specialize in creating sustainable, scalable growth strategies that provide:"
             className="font-sans text-[15px] sm:text-base text-white/85 leading-relaxed font-semibold"
           />
         </div>
@@ -60,7 +60,7 @@ export default function About() {
 
         <div className="max-w-[800px] mx-auto mt-12 mb-8">
           <ScrollWordReveal
-            text="Our Guaranteed Consulting Services guide you through every critical stage - from planning to execution - ensuring an efficient, successful market entry and long-term growth. Partner with EVIT Organization to unlock your global potential."
+            text="Our Guaranteed Consulting Services guide you through every critical stage - from planning to execution - ensuring an efficient, successful market entry and long-term growth. Partner with EVIT Consulting to unlock your global potential."
             className="font-sans text-sm text-white/80 leading-relaxed font-semibold"
           />
         </div>

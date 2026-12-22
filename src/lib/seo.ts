@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.evitconsulting.com";
-export const SITE_NAME = "EVIT Organization";
+export const SITE_NAME = "EVIT Consulting";
 export const DEFAULT_OG_IMAGE = "/assets/hero-bg.webp";
 
 type MetadataInput = {

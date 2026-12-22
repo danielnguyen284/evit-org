@@ -4,7 +4,7 @@ import ServicesContent from './ServicesContent';
 import { createPageMetadata, jsonLdScript, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: "B2B IT Services & Sales Systems | EVIT Organization",
+  title: `B2B IT Services & Sales Systems | ${SITE_NAME}`,
   description: "Scale your IT company globally. Discover our Global Expansion Services, G.O.D. Sales System, and specialized B2B tech marketing solutions.",
   path: "/services",
 });

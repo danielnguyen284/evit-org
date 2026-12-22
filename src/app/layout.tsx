@@ -19,7 +19,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "EVIT Organization | Get More Clients With A Proven Sales System",
+    title: `${SITE_NAME} | Get More Clients With A Proven Sales System`,
     description:
       "Scale your IT service revenue globally. EVIT installs a proven sales & lead generation system to help founders build a predictable pipeline.",
     path: "/",
@@ -42,7 +42,7 @@ const organizationJsonLd = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      alternateName: ["EVIT", "EVIT Consult", "EVIT Consulting", "EVIT Org"],
+      alternateName: "EVIT",
       url: SITE_URL,
       logo: absoluteUrl("/assets/logo.png"),
       email: "info@evitconsulting.com",
@@ -64,6 +64,7 @@ const organizationJsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
+      alternateName: "EVIT",
       url: SITE_URL,
       publisher: {
         "@id": `${SITE_URL}/#organization`,

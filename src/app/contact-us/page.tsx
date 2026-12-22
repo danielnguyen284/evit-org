@@ -4,11 +4,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCalendar from "@/components/FloatingCalendar";
 import Contact from "@/components/Contact";
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, SITE_NAME } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact Us | B2B IT Sales & Growth | EVIT Organization",
-  description: "Get in touch with EVIT Organization. Let's discuss how to scale your technology company, implement our sales system, and expand your outreach globally.",
+  title: `Contact Us | B2B IT Sales & Growth | ${SITE_NAME}`,
+  description: `Get in touch with ${SITE_NAME}. Let's discuss how to scale your technology company, implement our sales system, and expand your outreach globally.`,
   path: "/contact-us",
 });
 

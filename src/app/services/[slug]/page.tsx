@@ -24,12 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   
   if (!service) {
     return {
-      title: 'Service Not Found | EVIT Organization'
+      title: `Service Not Found | ${SITE_NAME}`
     };
   }
 
   return createPageMetadata({
-    title: `${service.title} | EVIT Organization`,
+    title: `${service.title} | ${SITE_NAME}`,
     description: service.subtitle,
     path: `/services/${service.slug}`,
     image: service.image,

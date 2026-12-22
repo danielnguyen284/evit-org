@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import BlogFeedClient from '../../BlogFeedClient';
 import { fetchWordPressPosts } from "@/data/blogFetch";
 import { BLOG_POSTS_PER_PAGE, WPPostRaw } from "@/data/blogData";
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, SITE_NAME } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ page: string }>;
@@ -23,14 +23,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!Number.isFinite(pageNumber) || pageNumber < 2) {
     return createPageMetadata({
-      title: "B2B IT Sales & Marketing Blog | EVIT Organization",
+      title: `B2B IT Sales & Marketing Blog | ${SITE_NAME}`,
       description: BLOG_META_DESCRIPTION,
       path: "/blog",
     });
   }
 
   return createPageMetadata({
-    title: `B2B IT Sales & Marketing Blog - Page ${pageNumber} | EVIT Organization`,
+    title: `B2B IT Sales & Marketing Blog - Page ${pageNumber} | ${SITE_NAME}`,
     description: BLOG_META_DESCRIPTION,
     path: `/blog/page/${pageNumber}`,
   });

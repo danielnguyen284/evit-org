@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!post) {
     return {
-      title: 'Post Not Found | EVIT Organization'
+      title: `Post Not Found | ${SITE_NAME}`
     };
   }
 
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ogImage = featuredMedia?.source_url || "/assets/daa7591f467f07ac34cf81f8dd257db99985d118.webp";
 
   const metadata = createPageMetadata({
-    title: `${cleanTitle} | EVIT Organization Blog`,
+    title: `${cleanTitle} | ${SITE_NAME} Blog`,
     description: cleanDesc,
     path: `/blog/${post.slug}`,
     image: ogImage,

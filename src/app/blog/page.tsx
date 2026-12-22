@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import BlogFeedClient from './BlogFeedClient';
 import { fetchWordPressPosts } from "@/data/blogFetch";
 import { WPPostRaw } from "@/data/blogData";
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, SITE_NAME } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: "B2B IT Sales & Marketing Blog | EVIT Organization",
+  title: `B2B IT Sales & Marketing Blog | ${SITE_NAME}`,
   description: "Get the latest insights, tactical guides, and strategies on B2B sales systems, tech lead generation, and outbound marketing for IT service companies.",
   path: "/blog",
 });
