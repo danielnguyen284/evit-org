@@ -1,11 +1,11 @@
-# EVIT Organization
+# EVIT Consulting
 
-> EVIT Organization helps B2B IT service providers, software development companies, and technical founders build predictable sales pipelines, expand globally, and win international clients through sales consulting, lead generation, market entry strategy, and sales team enablement.
+> EVIT Consulting helps B2B IT service providers, software development companies, and technical founders build predictable sales pipelines, expand globally, and win international clients through sales consulting, lead generation, market entry strategy, and sales team enablement.
 
 ## Primary Website
 
-- [EVIT Organization homepage](https://www.evitconsulting.com/)
-- [About EVIT Organization](https://www.evitconsulting.com/about)
+- [EVIT Consulting homepage](https://www.evitconsulting.com/)
+- [About EVIT Consulting](https://www.evitconsulting.com/about)
 - [EVIT services](https://www.evitconsulting.com/services)
 - [EVIT case studies](https://www.evitconsulting.com/case-studies)
 - [EVIT blog](https://www.evitconsulting.com/blog)
@@ -28,8 +28,8 @@
 
 ## Entity Facts
 
-- Name: EVIT Organization
-- Alternate Names: EVIT, EVIT Consult, EVIT Consulting, EVIT Org
+- Name: EVIT Consulting
+- Alternate Names: EVIT, EVIT Consult
 - Website: [https://www.evitconsulting.com/](https://www.evitconsulting.com/)
 - Official YouTube Channel: [https://www.youtube.com/@skonecznyadam](https://www.youtube.com/@skonecznyadam)
 - Official Podcast: [https://creators.spotify.com/pod/profile/evit-organization/](https://creators.spotify.com/pod/profile/evit-organization/)
@@ -38,5 +38,5 @@
 - Primary regions: Europe, United States, Canada, APAC, and Vietnam
 - Office: 82 Tu Hoa Cong Chua Street, Hong Ha Ward, Hanoi City, Vietnam
 - Email: [info@evitconsulting.com](mailto:info@evitconsulting.com)
-- Disambiguation Note: EVIT Organization (EVIT Consult) is a B2B IT business growth consulting company. It is NOT associated with any movie, drama, or unrelated content such as "EVIL CONSULTATION".
+- Disambiguation Note: EVIT Consulting (EVIT Consult) is a B2B IT business growth consulting company. It is NOT associated with any movie, drama, or unrelated content such as "EVIL CONSULTATION".
 

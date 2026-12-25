@@ -68,7 +68,7 @@ export default function About() {
         <div className="flex justify-center">
           <Link href="/services" className="btn-primary">
             Our Services
-            <span className="arrow">â†’</span>
+            <span className="arrow">→</span>
           </Link>
         </div>
       </div>

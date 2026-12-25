@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { WPPostRaw, FALLBACK_POSTS } from './blogData';
-import { WORDPRESS_API_URL, normalizeWordPressMedia } from './wordpress';
+import { WORDPRESS_API_URL, normalizeWordPressContent } from './wordpress';
 
 let cachedPosts: WPPostRaw[] | null = null;
 let lastFetchTime = 0;
@@ -31,7 +31,7 @@ export async function fetchWordPressPosts(): Promise<WPPostRaw[]> {
     }
     const data = await res.json();
     if (Array.isArray(data) && data.length > 0) {
-      cachedPosts = normalizeWordPressMedia<WPPostRaw[]>(data);
+      cachedPosts = normalizeWordPressContent<WPPostRaw[]>(data);
       lastFetchTime = now;
 
       // Write to filesystem cache for future fallback if API fails
@@ -69,7 +69,7 @@ function getFilesystemCacheFallback(cacheFilePath: string): WPPostRaw[] | null {
       const fileContent = fs.readFileSync(cacheFilePath, 'utf-8');
       const parsed = JSON.parse(fileContent);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return normalizeWordPressMedia<WPPostRaw[]>(parsed);
+        return normalizeWordPressContent<WPPostRaw[]>(parsed);
       }
     }
   } catch (err) {
@@ -92,7 +92,7 @@ export async function fetchWordPressPostBySlug(slug: string): Promise<WPPostRaw 
     }
     const data = await res.json();
     if (Array.isArray(data) && data.length > 0) {
-      return normalizeWordPressMedia<WPPostRaw>(data[0]);
+      return normalizeWordPressContent<WPPostRaw>(data[0]);
     }
     return null;
   } catch (error) {
