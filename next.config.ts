@@ -4,6 +4,7 @@ import path from "path";
 const nextConfig: NextConfig = {
   /* config options here */
   output: 'standalone',
+  serverExternalPackages: ['nodemailer'],
   reactCompiler: true,
   turbopack: {
     root: path.resolve(__dirname),

@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { useBooking } from './BookingModal';
 
-
+// GA4 event name, same convention as consultationBooked in BookingModal. The
+// marketing team marks it as a key event, so rename it only together with GA.
+const EVENT_CONTACT_FORM_SUBMITTED = 'contactFormSubmitted';
 
 export default function Contact({ isMainHeading = false }: { isMainHeading?: boolean }) {
   const { openBooking } = useBooking();
@@ -14,24 +16,46 @@ export default function Contact({ isMainHeading = false }: { isMainHeading?: boo
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  // Honeypot: hidden from people, bots tend to fill it in
+  const [honeypot, setHoneypot] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'generate_lead', {
-        event_category: 'contact',
-        event_label: 'contact_form_submit'
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formState,
+          website: honeypot,
+          pageUrl: window.location.href,
+        }),
       });
-    }
 
-    // Simulate submission
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
+      if (!res.ok) {
+        throw new Error(`Contact request failed: ${res.status}`);
+      }
+
+      // Only count a lead once the message has really been delivered
+      const { gtag } = window as Window & { gtag?: (...args: unknown[]) => void };
+      gtag?.('event', EVENT_CONTACT_FORM_SUBMITTED);
+
+      // The enquiry is complete on its own, booking a meeting is optional.
+      setIsSubmitted(true);
       setFormState({ name: '', email: '', phone: '', message: '' });
-      openBooking();
-    }, 1500);
+    } catch (error) {
+      console.error(error);
+      setSubmitError('Sorry, we could not send your message. Please try again, or email us at info@evit-org.com.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -74,6 +98,10 @@ export default function Contact({ isMainHeading = false }: { isMainHeading?: boo
                 </div>
                 <h3 className="font-sans text-lg font-extrabold text-white mb-2 uppercase">Message Sent!</h3>
                 <p className="font-sans text-xs text-white/80">Thank you for getting in touch. We will contact you shortly.</p>
+                <button type="button" onClick={openBooking} className="btn-primary mt-6 text-xs">
+                  Pick a meeting time
+                  <span className="arrow">→</span>
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
@@ -130,12 +158,32 @@ export default function Contact({ isMainHeading = false }: { isMainHeading?: boo
                   />
                 </div>
                 
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input
+                    id="website"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
+                {submitError && (
+                  <p role="alert" className="font-sans text-xs font-semibold text-red-400">
+                    {submitError}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="btn-primary w-full h-12 mt-1 justify-center text-xs"
+                  disabled={isSubmitting}
+                  className="btn-primary w-full h-12 mt-1 justify-center text-xs disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  Book Free Consultation
-                  <span className="arrow">→</span>
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  {!isSubmitting && <span className="arrow">→</span>}
                 </button>
               </form>
             )}
